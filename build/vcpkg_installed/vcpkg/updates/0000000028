@@ -1,0 +1,7 @@
+Package: vcpkg-make
+Version: 2026-01-01
+Depends: vcpkg-cmake-get-vars
+Architecture: x64-linux
+Multi-Arch: same
+Abi: 5f96e7254ebde6da674a08a348efcb5201bbd236bdc51521262e07e44e3b3c4f
+Status: install ok half-installed

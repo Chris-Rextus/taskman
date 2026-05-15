@@ -1,0 +1,8 @@
+Package: md4c
+Version: 0.5.2
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-linux
+Multi-Arch: same
+Abi: 3f10d1c645e414b2855269c80694a8ffcc2ab925eda889f0682c5dd05a91cf68
+Description: MD4C is a C library providing a Markdown parser.
+Status: install ok half-installed

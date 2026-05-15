@@ -1,0 +1,9 @@
+Package: sqlite3
+Version: 3.52.0
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-linux
+Multi-Arch: same
+Abi: 044ede8cd63521407ffee8ef67b29211241212664f2ed28089ee9f43b77295f8
+Description: SQLite is a software library that implements a self-contained, serverless, zero-configuration, transactional SQL database engine.
+Default-Features: json1
+Status: install ok installed

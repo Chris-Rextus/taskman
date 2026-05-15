@@ -1,0 +1,9 @@
+Package: libb2
+Version: 0.98.1
+Port-Version: 7
+Depends: vcpkg-make
+Architecture: x64-linux
+Multi-Arch: same
+Abi: 00d75af3e9977053b9e2668a387644b473c9916e6f7cd4f7b3a2a97ba124635f
+Description: C library providing BLAKE2b, BLAKE2s, BLAKE2bp, BLAKE2sp
+Status: install ok half-installed
