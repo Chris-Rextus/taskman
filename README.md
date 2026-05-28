@@ -683,3 +683,51 @@ Code contributions must:
 ## License
 
 MIT License. See `LICENSE` for the full text.
+
+## Requisites
+
+# XCB and X11 dev headers (required for Qt to build the xcb platform plugin)
+sudo apt-get install '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev \
+  libxrender-dev libxi-dev libxkbcommon-dev libxkbcommon-x11-dev libegl1-mesa-dev
+
+# System Qt6 (shared build, plugins work out of the box)
+sudo apt-get install qt6-base-dev libqt6sql6-sqlite
+
+cmake_minimum_required(VERSION 3.25)
+project(taskman VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Widgets Sql)
+
+add_executable(taskman
+    src/main.cpp
+    src/model/Task.h
+    src/db/Database.h      src/db/Database.cpp
+    src/db/TaskRepository.h src/db/TaskRepository.cpp
+    src/core/DateHelper.h  src/core/DateHelper.cpp
+    src/ui/MainWindow.h    src/ui/MainWindow.cpp
+    src/ui/TaskCard.h      src/ui/TaskCard.cpp
+    src/ui/NewTaskDialog.h src/ui/NewTaskDialog.cpp
+)
+
+target_link_libraries(taskman PRIVATE Qt6::Widgets Qt6::Sql)
+target_include_directories(taskman PRIVATE src)
+
+{
+  "name": "taskman",
+  "version": "0.1.0",
+  "dependencies": []
+}
+
+# Configure — no vcpkg toolchain, use system Qt
+cmake -B build -G Ninja
+
+# Build with 2 cores
+cmake --build build -j2
+
+# Run
+./build/taskman

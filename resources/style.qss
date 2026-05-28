@@ -1,0 +1,863 @@
+/* ── reset & base ─────────────────────────────────────────────────────────── */
+* {
+    font-family: "DM Sans", "Outfit", "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: #1a1a2e;
+    background-color: transparent;
+    outline: none;
+}
+
+QMainWindow, #centralRoot {
+    background-color: #f7f7f9;
+}
+
+/* ── sidebar ──────────────────────────────────────────────────────────────── */
+#sidebar {
+    background-color: #ffffff;
+}
+
+#sidebarSep {
+    background-color: #e8e8f0;
+    border: none;
+}
+
+#appHeader {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #9090a8;
+    background-color: #ffffff;
+    text-transform: uppercase;
+    padding: 0 20px;
+}
+
+#headerRule {
+    background-color: #f0f0f5;
+    border: none;
+}
+
+/* scope buttons */
+#scopeBtn {
+    background-color: transparent;
+    border: none;
+    text-align: left;
+    padding: 0 10px;
+    color: #9090a8;
+}
+
+#scopeBtn:hover {
+    background-color: #f4f4f8;
+    color: #1a1a2e;
+}
+
+#scopeBtn:checked {
+    background-color: #eef1fe;
+    color: #4F6EF7;
+    border-radius: 8px;
+}
+
+#scopeBtn:checked #scopeBtnLabel {
+    color: #4F6EF7;
+    font-weight: 600;
+}
+
+#scopeBtnLabel {
+    font-size: 13px;
+    font-weight: 500;
+    background: transparent;
+    color: inherit;
+}
+
+#scopeBtnHint {
+    font-family: "DM Mono", "Fira Code", monospace;
+    font-size: 10px;
+    color: #c8c8d8;
+    background: transparent;
+}
+
+#scopeBtn:checked #scopeBtnHint {
+    color: #a0aef8;
+}
+
+#sidebarHint {
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    color: #c8c8d8;
+    line-height: 1.8;
+    background: transparent;
+    padding: 0 20px;
+}
+
+/* ── scroll area ──────────────────────────────────────────────────────────── */
+#mainScrollArea {
+    background-color: #f7f7f9;
+    border: none;
+}
+
+#cardContainer {
+    background-color: #f7f7f9;
+}
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 4px;
+    border: none;
+}
+
+QScrollBar::handle:vertical {
+    background: #dcdce8;
+    border-radius: 2px;
+    min-height: 24px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #b8b8cc;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0;
+}
+
+/* ── task cards ───────────────────────────────────────────────────────────── */
+#TaskCard {
+    background-color: #ffffff;
+    border: 1px solid #ebebf2;
+    border-radius: 10px;
+    min-height: 52px;
+}
+
+#TaskCard:hover {
+    background-color: #ffffff;
+    border: 1px solid #d0d0e8;
+}
+
+#cardTitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1a1a2e;
+    background: transparent;
+}
+
+#cardTitleDone {
+    font-size: 13px;
+    font-weight: 400;
+    color: #b0b0c4;
+    text-decoration: line-through;
+    background: transparent;
+}
+
+#cardTitleEdit {
+    font-size: 13px;
+    color: #1a1a2e;
+    background-color: #f4f4f8;
+    border: 1.5px solid #4F6EF7;
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #c5ccfc;
+}
+
+#cardDate {
+    font-family: "DM Mono", "Fira Code", monospace;
+    font-size: 10px;
+    color: #b0b0c4;
+    background: transparent;
+}
+
+#cardDateLate {
+    font-family: "DM Mono", "Fira Code", monospace;
+    font-size: 10px;
+    color: #ef4444;
+    background: transparent;
+}
+
+/* status dots */
+#dot-pending {
+    background-color: #e0e0ec;
+    border-radius: 4px;
+}
+
+#dot-late {
+    background-color: #ef4444;
+    border-radius: 4px;
+}
+
+#dot-done {
+    background-color: #22c55e;
+    border-radius: 4px;
+}
+
+/* checkbox */
+#cardCheck {
+    background: transparent;
+}
+
+QCheckBox#cardCheck::indicator {
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid #d0d0e0;
+    border-radius: 5px;
+    background: #ffffff;
+}
+
+QCheckBox#cardCheck::indicator:hover {
+    border-color: #4F6EF7;
+    background: #eef1fe;
+}
+
+QCheckBox#cardCheck::indicator:checked {
+    background-color: #4F6EF7;
+    border-color: #4F6EF7;
+    image: none;
+}
+
+/* ── context menu ─────────────────────────────────────────────────────────── */
+QMenu {
+    background-color: #ffffff;
+    border: 1px solid #e8e8f2;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+QMenu::item {
+    padding: 7px 16px;
+    border-radius: 5px;
+    color: #3a3a55;
+}
+
+QMenu::item:selected {
+    background-color: #eef1fe;
+    color: #4F6EF7;
+}
+
+QMenu::separator {
+    height: 1px;
+    background: #f0f0f5;
+    margin: 3px 8px;
+}
+
+/* ── fab ──────────────────────────────────────────────────────────────────── */
+#fab {
+    background-color: #4F6EF7;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 300;
+    border: none;
+    border-radius: 24px;
+}
+
+#fab:hover {
+    background-color: #3d5ef0;
+}
+
+#fab:pressed {
+    background-color: #2d4ee0;
+}
+
+/* ── dialog ───────────────────────────────────────────────────────────────── */
+QDialog {
+    background-color: #ffffff;
+}
+
+#NewTaskDialog {
+    background-color: #ffffff;
+}
+
+QLabel {
+    font-size: 12px;
+    font-weight: 500;
+    color: #606080;
+    background: transparent;
+}
+
+QFormLayout QLabel {
+    color: #7070a0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+NewTaskDialog QLineEdit,
+NewTaskDialog QTextEdit,
+NewTaskDialog QDateEdit,
+NewTaskDialog QComboBox {
+    background-color: #f7f7f9;
+    border: 1.5px solid #e8e8f2;
+    border-radius: 7px;
+    padding: 7px 10px;
+    color: #1a1a2e;
+    font-size: 13px;
+    selection-background-color: #c5ccfc;
+}
+
+NewTaskDialog QLineEdit:focus,
+NewTaskDialog QTextEdit:focus,
+NewTaskDialog QDateEdit:focus,
+NewTaskDialog QComboBox:focus {
+    border-color: #4F6EF7;
+    background-color: #ffffff;
+}
+
+NewTaskDialog QComboBox::drop-down {
+    border: none;
+    width: 24px;
+}
+
+NewTaskDialog QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    border: 1px solid #e8e8f2;
+    border-radius: 7px;
+    selection-background-color: #eef1fe;
+    color: #1a1a2e;
+    outline: none;
+    padding: 4px;
+}
+
+NewTaskDialog QCheckBox {
+    color: #7070a0;
+    font-size: 12px;
+    spacing: 8px;
+}
+
+NewTaskDialog QCheckBox::indicator {
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid #d0d0e0;
+    border-radius: 4px;
+    background: #ffffff;
+}
+
+NewTaskDialog QCheckBox::indicator:checked {
+    background-color: #4F6EF7;
+    border-color: #4F6EF7;
+}
+
+/* dialog buttons */
+QPushButton#dialogOk {
+    background-color: #4F6EF7;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 22px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+QPushButton#dialogOk:hover {
+    background-color: #3d5ef0;
+}
+
+QPushButton#dialogOk:disabled {
+    background-color: #e0e0ec;
+    color: #a0a0bc;
+}
+
+QDialogButtonBox QPushButton:!default {
+    background-color: transparent;
+    border: 1.5px solid #e0e0ec;
+    border-radius: 7px;
+    padding: 8px 18px;
+    color: #7070a0;
+    font-size: 13px;
+}
+
+QDialogButtonBox QPushButton:!default:hover {
+    border-color: #b0b0cc;
+    color: #3a3a55;
+}
+
+/* ── scope header ─────────────────────────────────────────────────────────── */
+#scopeHeader {
+    background: transparent;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #ebebf2;
+    margin-bottom: 4px;
+}
+
+/* ── settings dialog ──────────────────────────────────────────────────────── */
+#SettingsDialog {
+    background-color: #ffffff;
+}
+
+#settingsTitle {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a2e;
+    background: transparent;
+}
+
+#settingsSectionLabel {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #9090a8;
+    text-transform: uppercase;
+    background: transparent;
+}
+
+#settingsSep {
+    background-color: #ebebf2;
+    border: none;
+}
+
+#settingsRowTitle {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a2e;
+    background: transparent;
+}
+
+#settingsRowDesc {
+    font-size: 11px;
+    color: #9090a8;
+    background: transparent;
+    line-height: 1.5;
+}
+
+#settingsDangerBtn {
+    background-color: #fff0f0;
+    color: #dc2626;
+    border: 1.5px solid #fecaca;
+    border-radius: 7px;
+    padding: 0 18px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#settingsDangerBtn:hover {
+    background-color: #fee2e2;
+    border-color: #f87171;
+}
+
+#settingsDangerBtn:pressed {
+    background-color: #fecaca;
+}
+
+#settingsCloseBtn {
+    background-color: #4F6EF7;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 0 24px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#settingsCloseBtn:hover {
+    background-color: #3d5ef0;
+}
+
+/* settings sidebar button */
+#settingsBtn {
+    background-color: transparent;
+    border: none;
+    text-align: left;
+    padding: 0 10px;
+    color: #9090a8;
+}
+
+#settingsBtn:hover {
+    background-color: #f4f4f8;
+    color: #1a1a2e;
+}
+
+    /* ── stats view ───────────────────────────────────────────────────────────── */
+#statsView {
+    background-color: #f7f7f9;
+}
+
+#statsContent {
+    background-color: #f7f7f9;
+}
+
+#statsSummaryCard {
+    background-color: #4F6EF7;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+#statsSummaryValue {
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+    background: transparent;
+}
+
+#statsSummaryLabel {
+    font-size: 11px;
+    font-weight: 500;
+    color: #a5b4fc;
+    background: transparent;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#statsCard {
+    background-color: #ffffff;
+    border: 1px solid #ebebf2;
+    border-radius: 10px;
+}
+
+#statsCardLabel {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a2e;
+    background: transparent;
+}
+
+#statsRateGood {
+    font-size: 15px;
+    font-weight: 700;
+    color: #22c55e;
+    background: transparent;
+}
+
+#statsRateMid {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f59e0b;
+    background: transparent;
+}
+
+#statsRateBad {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ef4444;
+    background: transparent;
+}
+
+QProgressBar#statsProgressBar {
+    background-color: #f0f0f8;
+    border: none;
+    border-radius: 3px;
+}
+
+QProgressBar#statsProgressBar[rate="good"]::chunk {
+    background-color: #22c55e;
+    border-radius: 3px;
+}
+
+QProgressBar#statsProgressBar[rate="mid"]::chunk {
+    background-color: #f59e0b;
+    border-radius: 3px;
+}
+
+QProgressBar#statsProgressBar[rate="bad"]::chunk {
+    background-color: #ef4444;
+    border-radius: 3px;
+}
+
+#statsPillTotal {
+    font-size: 11px;
+    color: #7070a0;
+    background: #f0f0f8;
+    border-radius: 4px;
+    padding: 2px 8px;
+}
+
+#statsPillDone {
+    font-size: 11px;
+    color: #16a34a;
+    background: #dcfce7;
+    border-radius: 4px;
+    padding: 2px 8px;
+}
+
+#statsPillLate {
+    font-size: 11px;
+    color: #dc2626;
+    background: #fee2e2;
+    border-radius: 4px;
+    padding: 2px 8px;
+}
+
+#statsPillPending {
+    font-size: 11px;
+    color: #9090a8;
+    background: #f4f4f8;
+    border-radius: 4px;
+    padding: 2px 8px;
+}
+
+/* ── stats list & detail ──────────────────────────────────────────────────── */
+#statsCard {
+    background-color: #ffffff;
+    border: 1px solid #ebebf2;
+    border-radius: 10px;
+}
+
+#statsCard:hover {
+    border-color: #4F6EF7;
+    background-color: #fafafe;
+}
+
+#statsCardOverlay {
+    background-color: transparent;
+    border: none;
+}
+
+#statsSummaryStrip {
+    font-size: 12px;
+    color: #9090a8;
+    background-color: #f7f7f9;
+    border-bottom: 1px solid #ebebf2;
+}
+
+#statsDetailSectionLabel {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #9090a8;
+    background: transparent;
+    text-transform: uppercase;
+    padding: 12px 0 6px 0;
+}
+
+#statsBackBtn {
+    background-color: transparent;
+    border: 1.5px solid #e0e0ec;
+    border-radius: 6px;
+    padding: 0 14px;
+    color: #7070a0;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#statsBackBtn:hover {
+    border-color: #4F6EF7;
+    color: #4F6EF7;
+}
+
+/* ── dialog spinboxes ─────────────────────────────────────────────────────── */
+QSpinBox#dialogSpinBox {
+    background-color: #f7f7f9;
+    border: 1.5px solid #e8e8f2;
+    border-radius: 7px;
+    padding: 7px 10px;
+    color: #1a1a2e;
+    font-size: 13px;
+}
+
+QSpinBox#dialogSpinBox:focus {
+    border-color: #4F6EF7;
+    background-color: #ffffff;
+}
+
+QSpinBox#dialogSpinBox::up-button,
+QSpinBox#dialogSpinBox::down-button {
+    width: 18px;
+    border: none;
+    background: transparent;
+}
+
+/* ── done card — permanent green ─────────────────────────────────────────── */
+#TaskCardDone {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    min-height: 52px;
+}
+
+#TaskCardDone:hover {
+    background-color: #dcfce7;
+    border: 1px solid #86efac;
+}
+
+#cardTitleDone {
+    font-size: 13px;
+    font-weight: 400;
+    color: #16a34a;
+    text-decoration: line-through;
+    background: transparent;
+}
+
+/* ── flash frames ─────────────────────────────────────────────────────────── */
+#TaskCardFlash1 {
+    background-color: #f0fdf6;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    min-height: 52px;
+}
+
+#TaskCardFlash2 {
+    background-color: #dcfce7;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    min-height: 52px;
+}
+
+#TaskCardFlash3 {
+    background-color: #bbf7d0;
+    border: 1px solid #4ade80;
+    border-radius: 10px;
+    min-height: 52px;
+}
+
+#cardTitleFlash1 {
+    font-size: 13px;
+    font-weight: 500;
+    color: #16a34a;
+    background: transparent;
+}
+
+#cardTitleFlash2 {
+    font-size: 13px;
+    font-weight: 500;
+    color: #15803d;
+    background: transparent;
+}
+
+#cardTitleFlash3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #14532d;
+    background: transparent;
+}
+
+#dot-flash1 {
+    background-color: #86efac;
+    border-radius: 4px;
+}
+
+#dot-flash2 {
+    background-color: #4ade80;
+    border-radius: 4px;
+}
+
+/* ── done button ──────────────────────────────────────────────────────────── */
+#doneBtn {
+    background-color: #f0faf4;
+    color: #16a34a;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 0 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#doneBtn:hover {
+    background-color: #dcfce7;
+    border-color: #86efac;
+}
+
+#doneBtnDone {
+    background-color: #f0fdf4;
+    color: #22c55e;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 0 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ── notes view ───────────────────────────────────────────────────────────── */
+#notesView {
+    background-color: #f7f7f9;
+}
+
+#NoteCard {
+    background-color: #ffffff;
+    border: 1px solid #ebebf2;
+    border-radius: 10px;
+}
+
+#NoteCardHover {
+    background-color: #fafafe;
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+}
+
+#noteCardTitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a2e;
+    background: transparent;
+}
+
+#noteCardPreview {
+    font-size: 12px;
+    color: #9090a8;
+    background: transparent;
+    line-height: 1.4;
+}
+
+#noteCardDate {
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    color: #c8c8d8;
+    background: transparent;
+}
+
+#noteDetailTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a2e;
+    background: transparent;
+}
+
+#noteDetailDate {
+    font-size: 11px;
+    color: #9090a8;
+    background: transparent;
+    font-family: "DM Mono", monospace;
+}
+
+#noteDetailBodyFrame {
+    background-color: #ffffff;
+    border: 1px solid #ebebf2;
+    border-radius: 10px;
+}
+
+#noteDetailBody {
+    font-size: 13px;
+    color: #3a3a55;
+    background: transparent;
+    line-height: 1.6;
+}
+
+#noteDetailEditBtn {
+    background-color: transparent;
+    border: 1.5px solid #e0e0ec;
+    border-radius: 6px;
+    padding: 0 14px;
+    color: #7070a0;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#noteDetailEditBtn:hover {
+    border-color: #4F6EF7;
+    color: #4F6EF7;
+}
+
+#noteDetailDeleteBtn {
+    background-color: transparent;
+    border: 1.5px solid #fecaca;
+    border-radius: 6px;
+    padding: 0 14px;
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#noteDetailDeleteBtn:hover {
+    background-color: #fee2e2;
+    border-color: #f87171;
+}
+
+#noteDialogBody {
+    background-color: #f7f7f9;
+    border: 1.5px solid #e8e8f2;
+    border-radius: 7px;
+    padding: 10px;
+    color: #1a1a2e;
+    font-size: 13px;
+    min-height: 160px;
+}
+
+#noteDialogBody:focus {
+    border-color: #4F6EF7;
+    background-color: #ffffff;
+}

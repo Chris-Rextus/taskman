@@ -1,9 +1,0 @@
-Package: pcre2
-Version: 10.47
-Depends: vcpkg-cmake, vcpkg-cmake-config
-Architecture: x64-linux
-Multi-Arch: same
-Abi: fd03927d168c715727cbfd38b19c079b5d5243c7095d1af1cd5a9229cca55175
-Description: Regular Expression pattern matching using the same syntax and semantics as Perl 5.
-Default-Features: platform-default-features
-Status: install ok installed

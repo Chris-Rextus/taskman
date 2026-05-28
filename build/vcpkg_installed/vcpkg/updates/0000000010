@@ -1,8 +1,0 @@
-Package: opengl-registry
-Version: 2026-01-26
-Depends: egl-registry
-Architecture: x64-linux
-Multi-Arch: same
-Abi: 4570af953dc06b678903434f8d690c7d7aeaa6e5d7177944e0edea11dded96e6
-Description: OpenGL, OpenGL ES, and OpenGL ES-SC API and Extension Registry
-Status: install ok half-installed

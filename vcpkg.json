@@ -7,7 +7,9 @@
       "features": [
         "widgets",
         "sql",
-        "sql-sqlite"
+        "sql-sqlite",
+        "xcb",
+        "xcb-xlib"
       ],
       "default-features": false
     }
